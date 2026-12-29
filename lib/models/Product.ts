@@ -1,5 +1,8 @@
 import mongoose from "mongoose";
 
+import { isDemo } from "@/lib/demo-mode";
+import { demoModel } from "@/lib/demo/model";
+
 const ProductSchema = new mongoose.Schema({
   title: String,
   description: String,
@@ -15,6 +18,8 @@ const ProductSchema = new mongoose.Schema({
   updatedAt: { type: Date, default: Date.now },
 }, { toJSON: { getters: true } });
 
-const Product = mongoose.models.Product || mongoose.model("Product", ProductSchema);
+const Product: mongoose.Model<any> = isDemo
+  ? demoModel("Product")
+  : mongoose.models.Product || mongoose.model("Product", ProductSchema);
 
 export default Product;

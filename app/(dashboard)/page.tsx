@@ -9,11 +9,8 @@ import {
 import { CircleDollarSign, ShoppingBag, UserRound } from "lucide-react";
 
 export default async function Home() {
-  const totalRevenue = await getTotalSales().then((data) => data.totalRevenue);
-  const totalOrders = await getTotalSales().then((data) => data.totalOrders);
-  const totalCustomers = await getTotalCustomers();
-
-  const graphData = await getSalesPerMonth();
+  const [{ totalRevenue, totalOrders }, totalCustomers, graphData] =
+    await Promise.all([getTotalSales(), getTotalCustomers(), getSalesPerMonth()]);
 
   return (
     <div className="px-8 py-10">
@@ -27,7 +24,7 @@ export default async function Home() {
             <CircleDollarSign className="max-sm:hidden" />
           </CardHeader>
           <CardContent>
-            <p className="text-body-bold">$ {totalRevenue}</p>
+            <p className="text-body-bold">CHF {totalRevenue}</p>
           </CardContent>
         </Card>
 
@@ -43,7 +40,7 @@ export default async function Home() {
 
         <Card>
           <CardHeader className="flex flex-row justify-between items-center">
-            <CardTitle>Total Customer</CardTitle>
+            <CardTitle>Total Customers</CardTitle>
             <UserRound className="max-sm:hidden" />
           </CardHeader>
           <CardContent>
@@ -54,7 +51,7 @@ export default async function Home() {
 
       <Card className="mt-10">
         <CardHeader>
-          <CardTitle>Sales Chart ($)</CardTitle>
+          <CardTitle>Sales Chart (CHF)</CardTitle>
         </CardHeader>
         <CardContent>
           <SalesChart data={graphData} />
@@ -63,3 +60,5 @@ export default async function Home() {
     </div>
   );
 }
+
+export const dynamic = "force-dynamic";

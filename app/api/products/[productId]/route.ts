@@ -1,18 +1,19 @@
 import Collection from "@/lib/models/Collection";
 import Product from "@/lib/models/Product";
 import { connectToDB } from "@/lib/mongoDB";
-import { auth } from '@clerk/nextjs/server';
+import { getUserId } from "@/lib/auth";
 
 import { NextRequest, NextResponse } from "next/server";
 
 export const GET = async (
   req: NextRequest,
-  { params }: { params: { productId: string } }
+  { params }: { params: Promise<{ productId: string }> }
 ) => {
   try {
+    const { productId } = await params;
     await connectToDB();
 
-    const product = await Product.findById(params.productId).populate({
+    const product = await Product.findById(productId).populate({
       path: "collections",
       model: Collection,
     });
@@ -39,10 +40,11 @@ export const GET = async (
 
 export const POST = async (
   req: NextRequest,
-  { params }: { params: { productId: string } }
+  { params }: { params: Promise<{ productId: string }> }
 ) => {
   try {
-    const { userId } = auth();
+    const { productId } = await params;
+    const userId = await getUserId();
 
     if (!userId) {
       return new NextResponse("Unauthorized", { status: 401 });
@@ -50,7 +52,7 @@ export const POST = async (
 
     await connectToDB();
 
-    const product = await Product.findById(params.productId);
+    const product = await Product.findById(productId);
 
     if (!product) {
       return new NextResponse(
@@ -84,7 +86,7 @@ export const POST = async (
     // included in new data, but not included in the previous data
 
     const removedCollections = product.collections.filter(
-      (collectionId: string) => !collections.includes(collectionId)
+      (collectionId: unknown) => !collections.includes(String(collectionId))
     );
     // included in previous data, but not included in the new data
 
@@ -123,8 +125,6 @@ export const POST = async (
       { new: true }
     ).populate({ path: "collections", model: Collection });
 
-    await updatedProduct.save();
-
     return NextResponse.json(updatedProduct, { status: 200 });
   } catch (err) {
     console.log("[productId_POST]", err);
@@ -134,10 +134,11 @@ export const POST = async (
 
 export const DELETE = async (
   req: NextRequest,
-  { params }: { params: { productId: string } }
+  { params }: { params: Promise<{ productId: string }> }
 ) => {
   try {
-    const { userId } = auth();
+    const { productId } = await params;
+    const userId = await getUserId();
 
     if (!userId) {
       return new NextResponse("Unauthorized", { status: 401 });
@@ -145,7 +146,7 @@ export const DELETE = async (
 
     await connectToDB();
 
-    const product = await Product.findById(params.productId);
+    const product = await Product.findById(productId);
 
     if (!product) {
       return new NextResponse(

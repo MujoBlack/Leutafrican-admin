@@ -7,7 +7,10 @@ import { connectToDB } from '@/lib/mongoDB'
 const Customers = async () => {
   await connectToDB()
 
-  const customers = await Customer.find().sort({ createdAt: "desc" })
+  // Plain data, so that it can be handed to the table in the browser.
+  const customers: CustomerType[] = JSON.parse(
+    JSON.stringify(await Customer.find().sort({ createdAt: "desc" }))
+  )
 
   return (
     <div className='px-10 py-5'>

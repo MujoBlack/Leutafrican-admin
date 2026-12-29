@@ -66,7 +66,7 @@ const ProductForm: React.FC<ProductFormProps> = ({ initialData }) => {
     getCollections();
   }, []);
 
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<z.input<typeof formSchema>, unknown, z.output<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: initialData
       ? {
@@ -199,12 +199,13 @@ const ProductForm: React.FC<ProductFormProps> = ({ initialData }) => {
               name="price"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Price ($)</FormLabel>
+                  <FormLabel>Price (CHF)</FormLabel>
                   <FormControl>
                     <Input
                       type="number"
                       placeholder="Price"
                       {...field}
+                      value={field.value as number}
                       onKeyDown={handleKeyPress}
                     />
                   </FormControl>
@@ -217,12 +218,13 @@ const ProductForm: React.FC<ProductFormProps> = ({ initialData }) => {
               name="expense"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Expense ($)</FormLabel>
+                  <FormLabel>Expense (CHF)</FormLabel>
                   <FormControl>
                     <Input
                       type="number"
                       placeholder="Expense"
                       {...field}
+                      value={field.value as number}
                       onKeyDown={handleKeyPress}
                     />
                   </FormControl>

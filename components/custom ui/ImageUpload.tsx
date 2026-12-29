@@ -44,20 +44,24 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
         ))}
       </div>
 
-      <CldUploadWidget uploadPreset="qx1fakbs" onUpload={onUpload}>
-        {({ open }) => {
-          return (
-            <Button
-              type="button"
-              onClick={() => open()}
-              className="bg-grey-1 text-white"
-            >
-              <Plus className="h-4 w-4 mr-2" />
-              Upload Image
-            </Button>
-          );
-        }}
-      </CldUploadWidget>
+      {process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ? (
+        <CldUploadWidget uploadPreset={process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || "qx1fakbs"} onSuccess={onUpload}>
+          {({ open }) => {
+            return (
+              <Button
+                type="button"
+                onClick={() => open()}
+                className="bg-grey-1 text-white"
+              >
+                <Plus className="h-4 w-4 mr-2" />
+                Upload Image
+              </Button>
+            );
+          }}
+        </CldUploadWidget>
+      ) : (
+        <p>Image upload is off until Cloudinary is set up.</p>
+      )}
     </div>
   );
 };

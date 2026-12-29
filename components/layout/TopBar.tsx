@@ -1,12 +1,12 @@
 "use client";
 
-import { UserButton } from "@clerk/nextjs";
 import { Menu } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
+import UserMenu from "@/components/layout/UserMenu";
 import { navLinks } from "@/lib/constants";
 
 const TopBar = () => {
@@ -15,7 +15,10 @@ const TopBar = () => {
 
   return (
     <div className="sticky top-0 z-20 w-full flex justify-between items-center px-8 py-4 bg-blue-2 shadow-xl lg:hidden">
-      <Image src="/logo.png" alt="logo" width={150} height={70} />
+      <div className="flex items-center gap-3 text-heading4-bold">
+        <Image src="/logo.svg" alt="" width={33} height={40} unoptimized />
+        LeutAfrican
+      </div>
 
       <div className="flex gap-8 max-md:hidden">
         {navLinks.map((link) => (
@@ -49,7 +52,7 @@ const TopBar = () => {
             ))}
           </div>
         )}
-        <UserButton />
+        <UserMenu />
       </div>
     </div>
   );

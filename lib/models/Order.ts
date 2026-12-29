@@ -1,5 +1,8 @@
 import mongoose from "mongoose";
 
+import { isDemo } from "@/lib/demo-mode";
+import { demoModel } from "@/lib/demo/model";
+
 const orderSchema = new mongoose.Schema({
   customerClerkId: String,
   products: [
@@ -28,6 +31,8 @@ const orderSchema = new mongoose.Schema({
   },
 });
 
-const Order = mongoose.models.Order || mongoose.model("Order", orderSchema);
+const Order: mongoose.Model<any> = isDemo
+  ? demoModel("Order")
+  : mongoose.models.Order || mongoose.model("Order", orderSchema);
 
 export default Order;
