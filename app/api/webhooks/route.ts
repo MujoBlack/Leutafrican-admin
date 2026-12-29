@@ -2,9 +2,15 @@ import Customer from "@/lib/models/Customer";
 import Order from "@/lib/models/Order";
 import { connectToDB } from "@/lib/mongoDB";
 import { NextRequest, NextResponse } from "next/server";
-import { stripe } from "@/lib/stripe";
+import { getStripe } from "@/lib/stripe";
 
 export const POST = async (req: NextRequest) => {
+  const stripe = getStripe()
+
+  if (!stripe) {
+    return new NextResponse("Stripe is not configured", { status: 503 })
+  }
+
   try {
     const rawBody = await req.text()
     const signature = req.headers.get("Stripe-Signature") as string
@@ -25,11 +31,11 @@ export const POST = async (req: NextRequest) => {
       }
 
       const shippingAddress = {
-        street: session?.shipping_details?.address?.line1,
-        city: session?.shipping_details?.address?.city,
-        state: session?.shipping_details?.address?.state,
-        postalCode: session?.shipping_details?.address?.postal_code,
-        country: session?.shipping_details?.address?.country,
+        street: session.collected_information?.shipping_details?.address?.line1,
+        city: session.collected_information?.shipping_details?.address?.city,
+        state: session.collected_information?.shipping_details?.address?.state,
+        postalCode: session.collected_information?.shipping_details?.address?.postal_code,
+        country: session.collected_information?.shipping_details?.address?.country,
       }
 
       const retrieveSession = await stripe.checkout.sessions.retrieve(

@@ -1,5 +1,8 @@
 import mongoose from "mongoose";
 
+import { isDemo } from "@/lib/demo-mode";
+import { demoModel } from "@/lib/demo/model";
+
 const customerSchema = new mongoose.Schema({
   clerkId: String,
   name: String,
@@ -17,6 +20,8 @@ const customerSchema = new mongoose.Schema({
   }
 });
 
-const Customer = mongoose.models.Customer || mongoose.model("Customer", customerSchema);
+const Customer: mongoose.Model<any> = isDemo
+  ? demoModel("Customer")
+  : mongoose.models.Customer || mongoose.model("Customer", customerSchema);
 
 export default Customer;

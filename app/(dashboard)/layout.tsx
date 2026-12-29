@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "../globals.css";
-import { ClerkProvider } from "@clerk/nextjs";
+import AuthProvider from "@/components/layout/AuthProvider";
 
 import LeftSideBar from "@/components/layout/LeftSideBar";
 import TopBar from "@/components/layout/TopBar";
@@ -10,8 +10,8 @@ import { ToasterProvider } from "@/lib/ToasterProvider";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Borcelle - Admin Dashboard",
-  description: "Admin dashboard to manage Borcelle's data",
+  title: "LeutAfrican - Admin Dashboard",
+  description: "Admin dashboard to manage LeutAfrican's data",
 };
 
 export default function RootLayout({
@@ -20,17 +20,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider>
       <html lang="en">
         <body className={inter.className}>
+        <AuthProvider>
         <ToasterProvider />
           <div className="flex max-lg:flex-col text-grey-1">
             <LeftSideBar />
             <TopBar />
             <div className="flex-1">{children}</div>
           </div>
+        </AuthProvider>
         </body>
       </html>
-    </ClerkProvider>
   );
 }

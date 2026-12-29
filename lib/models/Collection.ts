@@ -1,5 +1,8 @@
 import mongoose from "mongoose";
 
+import { isDemo } from "@/lib/demo-mode";
+import { demoModel } from "@/lib/demo/model";
+
 const collectionSchema = new mongoose.Schema({
   title: {
     type: String,
@@ -27,7 +30,8 @@ const collectionSchema = new mongoose.Schema({
   },
 });
 
-const Collection =
-  mongoose.models.Collection || mongoose.model("Collection", collectionSchema);
+const Collection: mongoose.Model<any> = isDemo
+  ? demoModel("Collection")
+  : mongoose.models.Collection || mongoose.model("Collection", collectionSchema);
 
 export default Collection;

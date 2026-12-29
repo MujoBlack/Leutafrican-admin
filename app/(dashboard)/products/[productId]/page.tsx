@@ -2,15 +2,16 @@
 
 import Loader from '@/components/custom ui/Loader'
 import ProductForm from '@/components/products/ProductForm'
-import React, { useEffect, useState } from 'react'
+import { use, useEffect, useState } from 'react'
 
-const ProductDetails = ({ params }: { params: { productId: string }}) => {
+const ProductDetails = ({ params }: { params: Promise<{ productId: string }>}) => {
+  const { productId } = use(params)
   const [loading, setLoading] = useState(true)
   const [productDetails, setProductDetails] = useState<ProductType | null>(null)
 
   const getProductDetails = async () => {
     try { 
-      const res = await fetch(`/api/products/${params.productId}`, {
+      const res = await fetch(`/api/products/${productId}`, {
         method: "GET"
       })
       const data = await res.json()

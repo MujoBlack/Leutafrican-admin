@@ -28,11 +28,11 @@ export const columns: ColumnDef<ProductType>[] = [
   },
   {
     accessorKey: "price",
-    header: "Price ($)",
+    header: "Price (CHF)",
   },
   {
     accessorKey: "expense",
-    header: "Expense ($)",
+    header: "Expense (CHF)",
   },
   {
     id: "actions",

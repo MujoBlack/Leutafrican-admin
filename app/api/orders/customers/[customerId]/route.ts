@@ -5,13 +5,14 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const GET = async (
   req: NextRequest,
-  { params }: { params: { customerId: string } }
+  { params }: { params: Promise<{ customerId: string }> }
 ) => {
   try {
+    const { customerId } = await params;
     await connectToDB();
 
     const orders = await Order.find({
-      customerClerkId: params.customerId,
+      customerClerkId: customerId,
     }).populate({ path: "products.product", model: Product });
 
     return NextResponse.json(orders, { status: 200 });
